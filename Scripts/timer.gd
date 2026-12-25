@@ -5,6 +5,10 @@ var hours = 0
 var minutes = 0
 var seconds = 0
 
+func _ready() -> void:
+	await RenderingServer.frame_post_draw
+	DisplayServer.window_set_title("Timery", get_window().get_window_id())
+
 func _on_start_pressed() -> void:
 	if $Timer.paused:
 		_on_pause_pressed()
@@ -57,3 +61,32 @@ func _on_timer_timeout() -> void:
 			$CenterContainer/VBoxContainer/HBoxContainer/Minutes.text = "0" + str(minutes)
 		seconds = 0
 		$CenterContainer/VBoxContainer/HBoxContainer/Seconds.text = "0"+ str(seconds)
+
+
+func screenshot(image_name: String = "screenshot") -> void:
+	var img = get_viewport().get_texture().get_image()
+	var base = "user://"
+	var export_path = base + image_name + ".png"
+	
+	if FileAccess.file_exists(export_path):
+		var file_index = 1
+		while FileAccess.file_exists(base + image_name + str(file_index) + ".png"):
+			file_index += 1
+		export_path = base + image_name + str(file_index) + ".png"
+	
+	img.save_png(export_path)
+	OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+
+func _on_share_pressed() -> void:
+	$"CenterContainer/VBoxContainer/I focused for".show()
+	$CenterContainer/VBoxContainer/HBoxContainer/Hours.show()
+	$CenterContainer/VBoxContainer/HBoxContainer/Label2.show()
+	$CenterContainer/VBoxContainer/Start.hide()
+	$CenterContainer/VBoxContainer/Pause.hide()
+	$CenterContainer/VBoxContainer/Share.hide()
+	await get_tree().create_timer(0.5).timeout
+	screenshot()
+	$"CenterContainer/VBoxContainer/I focused for".hide()
+	$CenterContainer/VBoxContainer/Start.show()
+	$CenterContainer/VBoxContainer/Pause.show()
+	$CenterContainer/VBoxContainer/Share.show()

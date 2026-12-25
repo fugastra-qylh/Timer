@@ -10,10 +10,12 @@ config_version=5
 
 [application]
 
-config/name="Studyapp"
+config/name="Timery"
+config/description="Stopwatch app to see how long you've focused"
+config/version="Alpha 1.0.1"
 run/main_scene="uid://cw7jewwrvnsxy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://cmji5i8foil4e"
 
 [display]
 
