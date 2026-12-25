@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://cw7jewwrvnsxy"]
+
+[ext_resource type="Script" uid="uid://nibgiigxj0hj" path="res://timer.gd" id="1_qdhxh"]
+[ext_resource type="FontFile" uid="uid://d2cpc1ki2jdvd" path="res://Fonts/PixelifySans-Regular.ttf" id="2_mxtnu"]
+[ext_resource type="Shader" uid="uid://c5744mt3dcx28" path="res://crt.gdshader" id="2_ye2uk"]
+[ext_resource type="FontFile" uid="uid://bof5dlu2ukhxx" path="res://Fonts/PublicPixel.ttf" id="3_kurt1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_114w2"]
+shader = ExtResource("2_ye2uk")
+shader_parameter/resolution = Vector2(320, 180)
+shader_parameter/scan_line_amount = 1.0
+shader_parameter/warp_amount = 0.0
+shader_parameter/noise_amount = 0.0
+shader_parameter/interference_amount = 0.0
+shader_parameter/grille_amount = 0.0
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.6000000285
+shader_parameter/vignette_intensity = 0.3490000165775
+shader_parameter/aberation_amount = 0.482000022895
+shader_parameter/roll_line_amount = 0.2770000131575
+shader_parameter/roll_speed = 0.5000004037500005
+shader_parameter/scan_line_strength = -9.999999905
+shader_parameter/pixel_strength = -4.0
+
+[node name="Control" type="Control" unique_id=373775818]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qdhxh")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1906989755]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07551012, 0.07551012, 0.07551011, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1186806399]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 650.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=842831080]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1094779291]
+layout_mode = 2
+
+[node name="Hours" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=636211819]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7411765, 0.4392157, 1)
+theme_override_fonts/font = ExtResource("2_mxtnu")
+theme_override_font_sizes/font_size = 110
+text = "00"
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1911416455]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7411765, 0.4392157, 1)
+theme_override_fonts/font = ExtResource("2_mxtnu")
+theme_override_font_sizes/font_size = 110
+text = ":"
+
+[node name="Minutes" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=2063943195]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7411765, 0.4392157, 1)
+theme_override_fonts/font = ExtResource("2_mxtnu")
+theme_override_font_sizes/font_size = 110
+text = "00"
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=895470888]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7411765, 0.4392157, 1)
+theme_override_fonts/font = ExtResource("2_mxtnu")
+theme_override_font_sizes/font_size = 110
+text = ":"
+
+[node name="Seconds" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1958479718]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.7399826, 0.43833554, 1)
+theme_override_fonts/font = ExtResource("2_mxtnu")
+theme_override_font_sizes/font_size = 110
+text = "00"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="CenterContainer/VBoxContainer" unique_id=587995718]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.6414873, 1, 0.71210366, 1)
+theme_override_fonts/font = ExtResource("3_kurt1")
+theme_override_font_sizes/font_size = 50
+text = "Start"
+flat = true
+
+[node name="Pause" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1073120669]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.4906093, 1, 0.9366112, 1)
+theme_override_fonts/font = ExtResource("3_kurt1")
+theme_override_font_sizes/font_size = 50
+text = "Pause"
+flat = true
+
+[node name="Timer" type="Timer" parent="." unique_id=2046540685]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1562793397]
+material = SubResource("ShaderMaterial_114w2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Pause" to="." method="_on_pause_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
